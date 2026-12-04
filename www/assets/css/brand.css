@@ -34,10 +34,10 @@
     --text-subtle: #5f6368;
 
     /* The header is the portal's (portal.css: .nav, .nav-inner, .nav-logo; wordmark.ts), so it stays in place going
-       between the two sites: 48px and its border below (the base counts the border inside --nav-h), and a 2rem inset
-       at every width, which the footer shares. */
+       between the two sites: 48px and its border below (the base counts the border inside --nav-h). Its inset, which
+       the footer shares, is the base's --gutter, as on the product sites and in the portal: 1rem on a phone, 1.5rem
+       from 50rem (user, 2026-12-04). */
     --nav-h: calc(3rem + 1px);
-    --gutter: 2rem;
 }
 
 [data-theme="dark"] {

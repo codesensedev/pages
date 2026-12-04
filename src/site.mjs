@@ -173,6 +173,12 @@ export function renderPage({ title, description, path, bodyClass, main })
         {
             // Storage is blocked: the page stays dark
         }
+
+        // The stage the page is served from, on pre and local only, which the header shows after the name
+        // (pages-base.css). Pre and prod serve the same files, so the host tells them apart, as on the product sites
+        // (stage.ts in the portal). No variables: a classic script's would be the page's globals.
+        if (location.hostname.startsWith('pre.')) document.documentElement.dataset.stage = 'pre';
+        else if (location.hostname.endsWith('.local')) document.documentElement.dataset.stage = 'local';
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(title)}</title>
