@@ -1,5 +1,5 @@
 import { DOCUMENTS } from './documents.mjs';
-import { PRODUCTS } from './products.mjs';
+import { PRODUCTS, productHost } from './products.mjs';
 
 /** The address every canonical names: prod's, on every stage, so pre's pages say prod. */
 export const SITE_URL = 'https://codesense.dev';
@@ -88,15 +88,15 @@ function nav(home)
 }
 
 /**
- * The footer of the product sites, with other columns: the products, the legal documents and the company: the
- * portal and the contact address.
+ * The footer of the product sites, with other columns: the products, each at its site on the page's stage
+ * (`productHost` in products.mjs), the legal documents and the company: the portal and the contact address.
  *
  * @returns {string} the `<footer>` element.
  */
 function footer()
 {
     const products = PRODUCTS
-        .map((product) => `<a href="${product.url}" ${EXTERNAL}>${product.name}</a>`)
+        .map((product) => `<a href="https://${productHost(product)}/" ${EXTERNAL}>${product.name}</a>`)
         .join('\n                        ');
     const legal = DOCUMENTS
         .map((document) => `<a href="/${document.slug}/">${document.label}</a>`)
@@ -205,13 +205,17 @@ export function renderPage({ title, description, path, bodyClass, main })
 
 /**
  * One product's card on the home page: its mark and name in one row, its hero's title, the hero's lines as one
- * paragraph, and a link to its site, a pill with the open-in-new icon as the header's link to the portal.
+ * paragraph, and a link to its site, a pill with the open-in-new icon as the header's link to the portal. The link
+ * goes to the site on the page's stage and shows its host, so on pre it reads `pre.lpdf.io` (`productHost` in
+ * products.mjs).
  *
  * @param {import('./products.mjs').Product} product the product.
  * @returns {string} the card's `<article>`.
  */
 function productCard(product)
 {
+    const host = productHost(product);
+
     return `<article class="doc-card product-card" data-product="${product.slug}">
                         <div class="product-head">
                             <div class="doc-card-icon">
@@ -221,7 +225,7 @@ function productCard(product)
                         </div>
                         <p class="product-title">${escapeHtml(product.title)}</p>
                         <p class="doc-card-body">${escapeHtml(product.hero.join(' '))}</p>
-                        <a href="${product.url}" class="product-link" ${EXTERNAL}>${product.host}${OPEN_ICON}</a>
+                        <a href="https://${host}/" class="product-link" ${EXTERNAL}>${host}${OPEN_ICON}</a>
                     </article>`;
 }
 
