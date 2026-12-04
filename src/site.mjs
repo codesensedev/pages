@@ -12,14 +12,15 @@ export const SITE_URL = 'https://codesense.dev';
 export const PORTAL_URL = process.env.CI ? '__PORTAL_URL__' : 'https://my-local.codesense.dev';
 
 /**
- * The site's own contact address, as a product site's footer has its product's (`companyLinks` in the portal's
- * `sites.ts`).
+ * The site's own contact address. It is Codesense's, so it is in the Company column; a product site's footer has its
+ * product's `license@` address under Licensing (`licensingLinks` in the portal's `sites.ts`).
  */
 const CONTACT_EMAIL = 'support@codesense.dev';
 const EXTERNAL = 'target="_blank" rel="noopener noreferrer"';
 
-// The theme icon is a Phosphor Icon (https://phosphoricons.com), regular weight. Copyright (c) 2023 Phosphor Icons,
-// MIT license: https://github.com/phosphor-icons/core/blob/main/LICENSE
+// The theme and open-in-new icons are Phosphor Icons (https://phosphoricons.com), regular weight: half-circle and
+// arrow-up-right (user, 2026-12-04). Copyright (c) 2023 Phosphor Icons, MIT license: https://github.com/phosphor-icons/core/blob/main/LICENSE
+const OPEN_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg>';
 const THEME_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z"></path></svg>';
 
 /**
@@ -59,9 +60,9 @@ function seoTags({ title, description, path })
 /**
  * The header: the mark and the name, and the theme button, as the portal's header has them (`wordmark.ts`), with the
  * name in two tones. Its one link is to the customer portal, where a customer manages their licenses, beside the theme
- * button as the footer's Company column has it, and like every link that leaves the site it opens in a new tab. On a
- * narrow phone it shows "Portal" (home.css), and its accessible name stays "Customer portal". The home page has no
- * title of its own, so there the name is its `<h1>`.
+ * button as the footer's Company column has it, and like every link that leaves the site it opens in a new tab. It is a
+ * pill with the open-in-new icon, which says so (user, 2026-12-04). On a narrow phone it shows "Portal" (home.css), and
+ * its accessible name stays "Customer portal". The home page has no title of its own, so there the name is its `<h1>`.
  *
  * @param {boolean} home whether the page is the home page.
  * @returns {string} the `<nav>` element.
@@ -77,7 +78,7 @@ function nav(home)
                 <${word} class="nav-logo-word" translate="no"><span class="nav-logo-code">Code</span><span class="nav-logo-sense">sense</span></${word}>
             </a>
             <div class="rl-row rl-nowrap rl-gap-l rl-align-center">
-                <a href="${PORTAL_URL}" class="nav-link" aria-label="Customer portal" ${EXTERNAL}><span class="nav-link-long">Customer portal</span><span class="nav-link-short">Portal</span></a>
+                <a href="${PORTAL_URL}" class="nav-portal" aria-label="Customer portal" ${EXTERNAL}><span class="nav-link-long">Customer portal</span><span class="nav-link-short">Portal</span>${OPEN_ICON}</a>
                 <button type="button" class="theme-btn" aria-label="Toggle theme" title="Toggle theme">
                     ${THEME_ICON}
                 </button>
@@ -183,6 +184,7 @@ export function renderPage({ title, description, path, bodyClass, main })
     <link rel="stylesheet" href="/assets/css/brand.css" />
     <link rel="stylesheet" href="/assets/css/home.css" />
     <script type="module" src="/assets/js/home.js"></script>
+    <script defer src="/assets/js/analytics.js"></script>
 </head>
 <body class="${bodyClasses}">
     ${nav(path === '/')}
@@ -196,28 +198,31 @@ export function renderPage({ title, description, path, bodyClass, main })
 }
 
 /**
- * One product's card on the home page: its mark and name in one row, its hero's text line by line, and a link to its
- * site.
+ * One product's card on the home page: its mark and name in one row, its hero's title, the hero's lines as one
+ * paragraph, and a link to its site, a pill with the open-in-new icon as the header's link to the portal.
  *
  * @param {import('./products.mjs').Product} product the product.
  * @returns {string} the card's `<article>`.
  */
 function productCard(product)
 {
-    return `<article class="doc-card product-card">
+    return `<article class="doc-card product-card" data-product="${product.slug}">
                         <div class="product-head">
                             <div class="doc-card-icon">
                                 <img src="/assets/images/${product.slug}-mark.svg" alt="" class="product-mark" width="32" height="32" />
                             </div>
                             <h2 class="doc-card-title" translate="no">${product.name}</h2>
                         </div>
-                        <p class="doc-card-body">${product.hero.map(escapeHtml).join('<br />')}</p>
-                        <a href="${product.url}" class="product-link" ${EXTERNAL}>${product.host}</a>
+                        <p class="product-title">${escapeHtml(product.title)}</p>
+                        <p class="doc-card-body">${escapeHtml(product.hero.join(' '))}</p>
+                        <a href="${product.url}" class="product-link" ${EXTERNAL}>${product.host}${OPEN_ICON}</a>
                     </article>`;
 }
 
 /**
- * The home page's `<main>`: a card for each product, in one section, with no title above them.
+ * The home page's `<main>`: a card for each product, in one section, with no title above them. The section fills the
+ * height between the header and the footer, and the cards sit in its middle (home.css). The container carries the
+ * number of cards, which sets how many a row may hold, so the last row never has one card alone (home.css).
  *
  * @returns {string} the `<main>` element.
  */
@@ -226,9 +231,9 @@ export function homeMain()
     const cards = PRODUCTS.map(productCard).join('\n                ');
 
     return `<main class="rl-column">
-        <section class="section section-hero home-products">
+        <section class="section section-hero home-products rl-column rl-justify-center">
             <div class="hero-glow"></div>
-            <div class="container">
+            <div class="container" data-cards="${PRODUCTS.length}">
                 <div class="rl-row rl-justify-center rl-align-stretch rl-gap-l">
                     ${cards}
                 </div>

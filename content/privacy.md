@@ -6,11 +6,12 @@ Effective date: November 17, 2026
 
 This policy describes how Codesense LLC ("we", "us", or "our") collects, uses and protects personal
 information when you use the Codesense account portal at my.codesense.dev, including the checkout it
-opens to take payment (the "Service").
+opens to take payment (the "Service"), and when you visit codesense.dev, the site that publishes this
+policy and our other terms.
 
-**This policy covers the portal only.** It does not cover the software whose licenses you manage
-here — each product's license states how that software handles data — and it does not cover our
-product websites.
+**This policy covers the portal and codesense.dev only.** It does not cover the software whose
+licenses you manage here — each product's license states how that software handles data — and it
+does not cover our product websites.
 
 ---
 
@@ -64,12 +65,13 @@ needed to resolve the matter, and for 12 months afterwards.
 Our hosting infrastructure logs IP address, browser type, pages requested and timestamps for security
 monitoring, retained for a maximum of 90 days.
 
-We count visits to the pages you can see before you sign in and to the pages that start a purchase: the
-home page, sign-in, registration, the legal documents, and the buy, get, renew and activate pages. We
-use a hosted web-analytics service for this. For each counted visit the service receives the address of
-the page without any query or fragment, the page's title, the site you came from, and the browser,
-operating system and country it works out from your request. We do not tell it who you are, and
-pages that show your account, your licenses, a shared license or a sign-in link are not counted.
+We count visits to the pages of codesense.dev, and to the portal's pages you can see before you sign in
+and its pages that start a purchase: its home page, sign-in, registration, and the buy, get, renew and
+activate pages. We use a hosted web-analytics service for this. For each counted visit the service
+receives the address of the page without any query or fragment, the page's title, the site you came
+from, and the browser, operating system and country it works out from your request. We do not tell it
+who you are, and pages that show your account, your licenses, a shared license or a sign-in link are
+not counted.
 
 We use no advertising cookies, no advertising networks, and no cross-site tracking of any kind.
 

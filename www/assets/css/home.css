@@ -9,13 +9,48 @@ body > main {
     flex-grow: 1;
 }
 
-/* The header's link to the portal is "Customer portal" down to 24rem wide, and "Portal" below, where the full label
-   would meet the name: at 350px they touch, at 360px 10px apart. The header keeps the portal's 2rem inset. */
+/* The pill links: the header's link to the portal and each card's link to its product's site. Each opens in a new tab,
+   so each carries the open-in-new icon (user, 2026-12-04). The text is a step under the 0.9375rem of the header's
+   links, so the header's pill sits inside its 48px with room above and below, and is shorter than the theme button
+   beside it. The card's pill is the same, in its product's colour (below). */
+.nav-portal,
+.product-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3125rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .15s, background .15s, border-color .15s;
+}
+
+.nav-portal svg,
+.product-link svg {
+    display: block;
+    flex: none;
+}
+
+/* The header's pill is in the muted text, and on hover lights as the theme button does */
+.nav-portal {
+    color: var(--text-muted);
+}
+
+.nav-portal:hover {
+    color: var(--text);
+    background: var(--bg-sunken);
+}
+
+/* The header's link to the portal is "Customer portal" down to 26rem wide, and "Portal" below, where the full pill
+   would meet the name: at 390px they are 1px apart, at 416px 27px. The header keeps the portal's 2rem inset. */
 .nav-link-short {
     display: none;
 }
 
-@media (max-width: 23.99rem) {
+@media (max-width: 25.99rem) {
     .nav-link-long {
         display: none;
     }
@@ -31,9 +66,13 @@ body > footer {
     min-width: 350px;
 }
 
-/* The home page is one section: the cards, with no title above them (the header's name is the page's <h1>). More air
-   above and below than the base's section padding. */
+/* The home page is one section: the cards, with no title above them (the header's name is the page's <h1>), as no
+   line fits every product (user, 2026-12-04). The section takes the height the header and the footer leave, and the
+   cards sit in its middle (a column with rl-justify-center in the markup), so a tall window has as much space above
+   the row as below it (user, 2026-12-04). The padding, more than the base's section padding, is the least space above
+   and below, where the window is short. */
 .home-products {
+    flex-grow: 1;
     padding-block: clamp(4.5rem, 10vw, 8rem);
 }
 
@@ -46,32 +85,74 @@ h1.nav-logo-word {
 /* ── The product cards ──
    .doc-card is the base's card. The mark sits beside the name, without the base's icon box, and the card ends in a link to the product's site. */
 
-/* The cards are narrow and of one width, in a centred row that wraps: as many in a row as fit, and a short last row
-   centred under the others. The section's container is widened to hold all five on a desktop (five cards and four
-   gaps). */
+/* The cards are of one width on every screen, in a centred row that wraps: as many in a row as fit, and a short last
+   row centred under the others. The width is an iPhone SE's page inside the section's 2rem gutters, 375 - 64 = 311px,
+   which the card fills there (it shrinks the one pixel), and a desktop shows the same card (user, 2026-12-04). Three
+   fit a row from a 1032px window and two from 704px; all five need 1688px. The section's container is widened to hold
+   all five where they fit (five cards and four gaps). It is given the section's width, as in the section's column its
+   auto margins would shrink it to its content's. */
 .home-products > .container {
-    --card-width: 14rem;
+    --card-width: 19.5rem;
+    width: 100%;
     max-width: calc(5 * var(--card-width) + 4rem);
 }
 
+/* No card alone in the last row where a second would fit beside it (user, 2026-12-04): a row holds no more cards than
+   leave the last row two or more. The build writes the number of cards on the container (data-cards, homeMain in
+   site.mjs), so showing a product picks its rule. Five: all five where they fit, otherwise three, so 3 + 2 and never
+   4 + 1. Four: all four where they fit, otherwise two, so 2 + 2 and never 3 + 1. Three or fewer: as many as fit.
+   Where only two fit, an odd number still leaves one alone (2 + 2 + 1, 2 + 1): no cap avoids that while the cards are
+   of one width.
+
+   The widths are the section's, as a container: its content box, inside its 2rem gutters, so a scrollbar beside the
+   page is counted, which a media query on the window would miss. Five cards and four 1rem gaps are 101.5rem, four and
+   three 81rem (a 1688px and a 1360px window). */
+.home-products {
+    container-type: inline-size;
+}
+
+.home-products > .container[data-cards="5"] {
+    max-width: calc(3 * var(--card-width) + 2rem);
+}
+
+.home-products > .container[data-cards="4"] {
+    max-width: calc(2 * var(--card-width) + 1rem);
+}
+
+@container (min-width: 101.5rem) {
+    .home-products > .container[data-cards="5"] {
+        max-width: calc(5 * var(--card-width) + 4rem);
+    }
+}
+
+@container (min-width: 81rem) {
+    .home-products > .container[data-cards="4"] {
+        max-width: calc(4 * var(--card-width) + 3rem);
+    }
+}
+
 /* A row's cards stretch to its tallest, but rows don't match each other, so a wrapped row would come out shorter. The
-   minimum height is the tallest card's (Conseal's, 289px at the card's width), so every row has the same height. With
-   AuthStack and PaySignal live it is PaySignal's, 336px (21rem). */
+   minimum height is the tallest card's, 300px at the card's width (Lpdf's, Conseal's and Relayout's are all that tall),
+   18.75rem, so every row has the same height. With AuthStack live it is measured again: its card is 323px.
+   PaySignal's is 277px. */
 .product-card {
     box-sizing: border-box;
     flex: 0 1 var(--card-width);
-    min-height: 18.125rem;
+    min-height: 18.75rem;
 }
 
 .product-card :is(h2, p) {
     margin: 0;
 }
 
-/* The mark and the name share a row, the name centred on the mark's box */
+/* The mark and the name share a row, the name centred on the mark's box. The row stands 1.5rem above the text, the
+   card's own padding, more than the 0.625rem between its other parts, so the head reads apart from the text (user,
+   2026-12-04). */
 .product-head {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    margin-bottom: 0.875rem;
 }
 
 /* The base's icon box (a sunken square with a border) is taken off: the mark stands on the card's own surface */
@@ -89,17 +170,76 @@ h1.nav-logo-word {
     height: 32px;
 }
 
+/* The product's own line, its site's hero title, over the text: at the text's size, in the full text colour and
+   semibold, so it leads the muted text under it (user, 2026-12-04) */
+.product-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+/* The card's link to the product's site: a pill as the header's (above), with its text and icon in the product's
+   colour and its outline a lighter mix of it, which takes the full colour on hover (user, 2026-12-04). The fill stays
+   the card's, so the text keeps the contrast measured below. It stands 0.5rem further below the text than the card's
+   gap (user, 2026-12-04). */
 .product-link {
     align-self: start;
-    display: inline-flex;
-    align-items: center;
-    min-height: 24px;
-    font-size: 0.9375rem;
-    color: var(--brand-text);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    margin-top: 0.5rem;
+    color: var(--product-text);
+    border-color: color-mix(in oklab, var(--product-text) 45%, transparent);
 }
 
 .product-link:hover {
-    text-decoration-thickness: 2px;
+    border-color: var(--product-text);
+}
+
+/* Each product's colour is its own site's --brand-text, light and dark (each site's brand.css, and styles.css for
+   Lpdf), so the link has the colour it has on that site (user, 2026-12-04). Measured on the card's surface,
+   --bg-elev, 2026-12-04: light Lpdf 5.11, AuthStack 5.15, PaySignal 5.12, Conseal 5.46, Relayout 5.26; dark AuthStack
+   4.53, PaySignal 4.50, Conseal 4.78, Relayout 4.59, all at or over the 4.5:1 text asks for. Lpdf's dark tone, its
+   --brand at lightness 65%, is 4.46 here: its site measured it on --bg and --bg-alt, darker than this surface. The
+   card takes the same hue a step lighter, 66%: 4.62. */
+.product-card {
+    --product-text: var(--brand-text);
+}
+
+.product-card[data-product="lpdf"] {
+    --product-text: oklch(0.55 0.15 55);
+}
+
+.product-card[data-product="authstack"] {
+    --product-text: #0375a3;
+}
+
+.product-card[data-product="paysignal"] {
+    --product-text: #7d6e05;
+}
+
+.product-card[data-product="conseal"] {
+    --product-text: #5a5dc9;
+}
+
+.product-card[data-product="relayout"] {
+    --product-text: #d0057b;
+}
+
+[data-theme="dark"] .product-card[data-product="lpdf"] {
+    --product-text: oklch(66% 0.16 55);
+}
+
+[data-theme="dark"] .product-card[data-product="authstack"] {
+    --product-text: #0c96ce;
+}
+
+[data-theme="dark"] .product-card[data-product="paysignal"] {
+    --product-text: #9f8c02;
+}
+
+[data-theme="dark"] .product-card[data-product="conseal"] {
+    --product-text: #8588e2;
+}
+
+[data-theme="dark"] .product-card[data-product="relayout"] {
+    --product-text: #fe3aa3;
 }
