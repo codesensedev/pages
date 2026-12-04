@@ -52,8 +52,10 @@ function seoTags({ title, description, path })
 
 /**
  * The header: the mark and the name, and the theme button, as the portal's header has them (`wordmark.ts`), with the
- * name in two tones. The site has too few pages for links in it. The home page has no title of its own, so there the
- * name is its `<h1>`.
+ * name in two tones. Its one link is to the customer portal, where a customer manages their licenses, beside the theme
+ * button as the footer's Company column has it, and like every link that leaves the site it opens in a new tab. On a
+ * narrow phone it shows "Portal" (home.css), and its accessible name stays "Customer portal". The home page has no
+ * title of its own, so there the name is its `<h1>`.
  *
  * @param {boolean} home whether the page is the home page.
  * @returns {string} the `<nav>` element.
@@ -68,9 +70,12 @@ function nav(home)
                 <img src="/assets/images/codesense-mark.svg" alt="" class="nav-logo-mark" />
                 <${word} class="nav-logo-word" translate="no"><span class="nav-logo-code">Code</span><span class="nav-logo-sense">sense</span></${word}>
             </a>
-            <button type="button" class="theme-btn" aria-label="Toggle theme" title="Toggle theme">
-                ${THEME_ICON}
-            </button>
+            <div class="rl-row rl-nowrap rl-gap-l rl-align-center">
+                <a href="${PORTAL_URL}" class="nav-link" aria-label="Customer portal" ${EXTERNAL}><span class="nav-link-long">Customer portal</span><span class="nav-link-short">Portal</span></a>
+                <button type="button" class="theme-btn" aria-label="Toggle theme" title="Toggle theme">
+                    ${THEME_ICON}
+                </button>
+            </div>
         </div>
     </nav>`;
 }

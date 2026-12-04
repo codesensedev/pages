@@ -9,6 +9,22 @@ body > main {
     flex-grow: 1;
 }
 
+/* The header's link to the portal is "Customer portal" down to 24rem wide, and "Portal" below, where the full label
+   would meet the name: at 350px they touch, at 360px 10px apart. The header keeps the portal's 2rem inset. */
+.nav-link-short {
+    display: none;
+}
+
+@media (max-width: 23.99rem) {
+    .nav-link-long {
+        display: none;
+    }
+
+    .nav-link-short {
+        display: inline;
+    }
+}
+
 /* Below 350px the page keeps its width and scrolls sideways, in place of squeezing the cards and the footer further */
 body > main,
 body > footer {
