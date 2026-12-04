@@ -44,19 +44,45 @@ body > main {
     background: var(--bg-sunken);
 }
 
-/* The header's link to the portal is "Customer portal" down to 26rem wide, and "Portal" below, where the full pill
-   would meet the name: at 390px they are 1px apart, at 416px 27px. The header keeps the portal's 2rem inset. */
+/* The header's link to the portal is "Customer portal" where it keeps 16px from the name, the space it keeps from
+   the theme button, and "Portal" below: with the base's 1rem inset the full pill needs a 374px window (user,
+   2026-12-04). On pre and local the stage pill after the name (pages-base.css) takes about 50px more, so the full pill
+   needs a 431px window there, and "Portal" shows below 27rem. */
 .nav-link-short {
     display: none;
 }
 
-@media (max-width: 25.99rem) {
+@media (max-width: 23.37rem) {
     .nav-link-long {
         display: none;
     }
 
     .nav-link-short {
         display: inline;
+    }
+}
+
+@media (max-width: 26.99rem) {
+    :root[data-stage] .nav-link-long {
+        display: none;
+    }
+
+    :root[data-stage] .nav-link-short {
+        display: inline;
+    }
+}
+
+/* Below 360px the stage pill doesn't keep its 16px from "Portal" ("local" with "Portal" needs a 364px window, "pre"
+   356px), so there it is a small dot in its place (user, 2026-12-04) */
+@media (max-width: 22.49rem) {
+    :root[data-stage] .nav-logo::after {
+        content: "";
+        width: 0.375rem;
+        height: 0.375rem;
+        margin-left: 0.125rem;
+        padding: 0;
+        border: 0;
+        background: var(--text-muted);
     }
 }
 
