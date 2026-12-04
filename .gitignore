@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# The built site (node build.mjs)
+_site/
+
+# Env files
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
