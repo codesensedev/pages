@@ -1,0 +1,16 @@
+{
+    "name": "codesense-pages",
+    "private": true,
+    "type": "module",
+    "description": "The pages of codesense.dev: the home page and the legal documents.",
+    "scripts": {
+        "build": "node build.mjs",
+        "check": "node check.mjs"
+    },
+    "engines": {
+        "node": ">=20.11"
+    },
+    "devDependencies": {
+        "marked": "18.0.3"
+    }
+}
