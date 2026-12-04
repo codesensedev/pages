@@ -12,8 +12,6 @@
  * @property {string} title its hero's title, which the card shows above the text.
  * @property {readonly string[]} hero the text under its hero's title, one entry for each line the hero shows, each a
  *     sentence with its full stop.
- * @property {string} url the address of its home page, with its slash.
- * @property {string} host the address as the card shows it.
  * @property {boolean} live whether the product is public yet. One that isn't has no card and no footer link.
  */
 
@@ -24,8 +22,6 @@ const ALL_PRODUCTS = [
         name: 'Lpdf',
         title: 'PDF as code',
         hero: ['Render PDF documents from XML or from code.', 'Supports Markdown, data binding, charts and barcodes.', 'Standards built in: PDF/A, PDF/UA, PDF/X and Factur-X / ZUGFeRD.'],
-        url: 'https://lpdf.io/',
-        host: 'lpdf.io',
         live: true,
     },
     {
@@ -33,8 +29,6 @@ const ALL_PRODUCTS = [
         name: 'AuthStack',
         title: 'Auth as config',
         hero: ['Configure your providers, and sign-in is ready.', 'AuthStack handles the redirects, callbacks, token exchange and sessions.', 'Supports any OIDC or SAML provider, GitHub, passkeys and magic links.'],
-        url: 'https://authstack.id/',
-        host: 'authstack.id',
         live: false,
     },
     {
@@ -42,8 +36,6 @@ const ALL_PRODUCTS = [
         name: 'PaySignal',
         title: 'Payments as signals',
         hero: ['Verify the provider\'s webhook and handle one of seven neutral signals.', 'PaySignal makes the calls back to the provider too.'],
-        url: 'https://paysignal.dev/',
-        host: 'paysignal.dev',
         live: false,
     },
     {
@@ -51,8 +43,6 @@ const ALL_PRODUCTS = [
         name: 'Conseal',
         title: 'Privacy as design',
         hero: ['Zero-knowledge sync for your web app.', 'Data and files are sealed on the device with a key only the user holds.', 'The server receives and stores ciphertext it can\'t open.'],
-        url: 'https://conseal.dev/',
-        host: 'conseal.dev',
         live: true,
     },
     {
@@ -60,11 +50,24 @@ const ALL_PRODUCTS = [
         name: 'Relayout',
         title: 'Rethink the layout',
         hero: ['Four layouts set the direction: column, row, grid and frame.', 'Utilities adjust the positioning: gap, alignment, padding and size.', 'Extras add the fine touch: colors, fonts and shadows.'],
-        url: 'https://relayout.net/',
-        host: 'relayout.net',
         live: true,
     },
 ];
 
 /** The products that are public, which the home page shows a card for and the footer lists. */
 export const PRODUCTS = ALL_PRODUCTS.filter((product) => product.live);
+
+/**
+ * The host of a product's site, which follows the stage as the portal's address does (`PORTAL_URL` in site.mjs), so
+ * a visitor on pre stays on pre (user, 2026-12-04). A build on CI writes a placeholder named for the product,
+ * `__LPDF_HOST__` and so on, which the deploy fills with the stage's host: `pre.lpdf.io` from pre, `lpdf.io` from prod
+ * (`.github/set-stage.sh`, which holds every stage's hosts). A local build links the local site, `lpdf.local`, as
+ * `codesense.local` serves `_site/` as it is built.
+ *
+ * @param {Product} product the product.
+ * @returns {string} the host, without a scheme or a slash, which the card shows as it is.
+ */
+export function productHost(product)
+{
+    return process.env.CI ? `__${product.slug.toUpperCase()}_HOST__` : `${product.slug}.local`;
+}

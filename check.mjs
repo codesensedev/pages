@@ -5,11 +5,13 @@
 // What it holds the pages to, from the `web-pages` skill: one <h1> a page, a title of at most 60 characters and a
 // description of 120 to 160, the prod canonical with its slash, every link on the site resolving to a file, a page's
 // text in its HTML and not drawn by script, and a sitemap that lists exactly the pages that are indexed. Run on a CI
-// build, the portal's links are the placeholder the deploy fills, and they are the only placeholder a page may hold.
+// build, the links to the portal and to the product sites are the placeholders the deploy fills, and those are the
+// only placeholders a page may hold.
 
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PRODUCTS, productHost } from './src/products.mjs';
 import { PORTAL_URL, SITE_URL } from './src/site.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -18,6 +20,9 @@ const MAX_TITLE = 60;
 const MIN_DESCRIPTION = 120;
 const MAX_DESCRIPTION = 160;
 const MIN_TEXT = 200;
+
+/** The placeholders a CI build writes and the deploy fills: the portal's address and each product's host. */
+const PLACEHOLDERS = new Set([PORTAL_URL, ...PRODUCTS.map(productHost)]);
 
 /** @type {Set<string>} */
 const failures = new Set();
@@ -159,9 +164,9 @@ async function checkPage(file)
     const text = main.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     if (indexed && text.length < MIN_TEXT) fail(address, `has ${text.length} characters of text in its HTML, under ${MIN_TEXT}`);
     if (/<md-html[^>]*\ssrc=/.test(html)) fail(address, 'has an <md-html> that fetches its text, so the text is not in the HTML');
-    for (const [placeholder] of html.matchAll(/__[A-Z]+_URL__/g))
+    for (const [placeholder] of html.matchAll(/__[A-Z]+_(?:URL|HOST)__/g))
     {
-        if (placeholder !== PORTAL_URL) fail(address, `has ${placeholder}, which the deploy does not fill`);
+        if (!PLACEHOLDERS.has(placeholder)) fail(address, `has ${placeholder}, which the deploy does not fill`);
     }
 
     for (const [, link] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) await checkLink(address, link, html);
