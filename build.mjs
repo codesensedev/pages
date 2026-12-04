@@ -4,9 +4,9 @@
 //
 // The pages are not committed. The three legal documents are rendered from markdown here, with the settings the
 // portal's <md-html> used (GFM, and no <hr>, since pages-base.css draws the rule on the heading that follows it),
-// so their text is in the HTML and a reader needs no script. Nothing in a page differs between pre and prod: the
-// canonical is always prod's, and the stages differ only in the CNAME and robots.txt written beside the pages when
-// the site is deployed.
+// so their text is in the HTML and a reader needs no script. The canonical is always prod's. The links to the customer
+// portal follow the stage: on CI they are a placeholder the deploy fills, and a local build links the local portal
+// (PORTAL_URL in src/site.mjs).
 
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';

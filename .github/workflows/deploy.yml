@@ -11,9 +11,9 @@ permissions:
 
 jobs:
   # The site is built once and the same files go to pre and then to prod: what was looked at on pre.codesense.dev
-  # is what ships. Nothing in the pages differs between the two stages, which only differ in a CNAME and a
-  # robots.txt beside them (.github/set-stage.sh). A pull request builds and checks the site to prove it can, for
-  # both stages; only main uploads it and deploys. This job is the check main's ruleset requires.
+  # is what ships. The stages differ only in the portal the pages link, a placeholder the deploy fills, and in a
+  # CNAME and a robots.txt beside them (.github/set-stage.sh). A pull request builds and checks the site to prove it
+  # can, for both stages; only main uploads it and deploys. This job is the check main's ruleset requires.
   build:
     name: Build the site
     runs-on: ubuntu-24.04

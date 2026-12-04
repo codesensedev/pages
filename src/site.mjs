@@ -4,7 +4,13 @@ import { PRODUCTS } from './products.mjs';
 /** The address every canonical names: prod's, on every stage, so pre's pages say prod. */
 export const SITE_URL = 'https://codesense.dev';
 
-const PORTAL_URL = 'https://my.codesense.dev';
+/**
+ * The customer portal's address, which follows the stage: `my-pre.codesense.dev` from pre, `my.codesense.dev` from
+ * prod. A build on CI writes the placeholder, which the deploy fills for each stage (`.github/set-stage.sh`), so one
+ * build goes to both. A local build links the local portal, as `codesense.local` serves `_site/` as it is built.
+ */
+export const PORTAL_URL = process.env.CI ? '__PORTAL_URL__' : 'https://my-local.codesense.dev';
+
 /**
  * The site's own contact address, as a product site's footer has its product's (`companyLinks` in the portal's
  * `sites.ts`).
