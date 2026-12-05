@@ -197,7 +197,7 @@ take effect:
 - **All visitors** see a notice in the portal during the notice period
 
 Continued use of the Service after the effective date constitutes acceptance. The most current
-version is always at my.codesense.dev/terms, and the effective date above reflects the last update.
+version is always at codesense.dev/terms, and the effective date above reflects the last update.
 
 ---
 
