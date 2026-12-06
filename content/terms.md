@@ -2,7 +2,7 @@
 
 Copyright © 2026 Codesense LLC
 
-Effective date: September 12, 2026
+Effective date: December 5, 2026
 
 These Terms of Service ("Terms") govern your access to and use of the Codesense account portal at
 my.codesense.dev, including the checkout it opens to take payment, and the purchases you make through
@@ -132,7 +132,7 @@ Codesense LLC retains all ownership, copyright and intellectual property rights 
 Terms grant you no ownership rights, and no rights in our software beyond those the applicable
 product license grants.
 
-Information you enter in the portal, such as the names of your production systems, remains yours. You
+Information you enter in the portal, such as the names you give your licenses, remains yours. You
 permit us to use it to operate the Service.
 
 ---
