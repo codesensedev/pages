@@ -2,7 +2,7 @@
 
 Copyright © 2026 Codesense LLC
 
-Effective date: November 17, 2026
+Effective date: December 5, 2026
 
 This policy describes how Codesense LLC ("we", "us", or "our") collects, uses and protects personal
 information when you use the Codesense account portal at my.codesense.dev, including the checkout it
@@ -43,7 +43,7 @@ We never receive your password, and we never see your credentials for that provi
 ### License data
 
 For each license on your account we hold the product, tier, term dates, renewal status, the license
-keys issued to it, any production system name you supplied, and the record of licenses you have
+keys issued to it, any name or description you gave it, and the record of licenses you have
 shared or delegated to others.
 
 ### Billing data
