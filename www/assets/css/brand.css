@@ -26,13 +26,6 @@
     --brand-text: #3e6f6c;
     --brand-on: #ffffff;
 
-    /* Not the brand's: pages-base.css's --text-subtle, which its own header says is short of 4.5:1 (dark 3.67 to 4.42
-       across the surfaces, light 4.13 on --bg-sunken), and which fails Lighthouse's contrast audit in the dark theme
-       on the footer's links and copyright and on a legal document's masthead. These are the values relayout-pages
-       carries in its copy of the base, measured on the same five surfaces, 2026-11-27: light 5.68 · 5.34 · 6.05 · 6.05 ·
-       4.88, dark 5.15 · 5.50 · 4.78 · 6.13 · 6.25. Remove them when the portal's pages-base.css takes the fix. */
-    --text-subtle: #5f6368;
-
     /* The header is the portal's (portal.css: .nav, .nav-inner, .nav-logo; wordmark.ts), so it stays in place going
        between the two sites: 48px and its border below (the base counts the border inside --nav-h). Its inset, which
        the footer shares, is the base's --gutter, as on the product sites and in the portal: 1rem on a phone, 1.5rem
@@ -42,7 +35,6 @@
 
 [data-theme="dark"] {
     --brand-text: #559893;
-    --text-subtle: #8c9198;
     /* The portal's dark --chrome, under the header and the footer as there. Every tier is higher on it than on the
        base's #121519: --text 16.85, --text-muted 7.12, --text-subtle 6.13, --brand-text 5.83, the mark 4.19. */
     --bg-chrome: #0b0d12;
@@ -53,6 +45,13 @@
 .nav-logo {
     font-size: 1rem;
     gap: 0.5rem;
+}
+
+/* The stage pill 0.75rem from the name, as on the product sites and in the portal: the base takes their 0.42rem gap off
+   it, and this row's is the 0.5rem above (user, 2026-12-04). The page's head script marks the stage (`renderPage` in
+   src/site.mjs), where the product sites' bundle does. */
+:root[data-stage] .nav-logo::after {
+    margin-left: calc(0.75rem - 0.5rem);
 }
 
 .nav-logo-mark {
