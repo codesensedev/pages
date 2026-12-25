@@ -2,7 +2,7 @@
 
 Copyright © 2026 Codesense LLC
 
-Effective date: December 5, 2026
+Effective date: December 25, 2026
 
 These Terms of Service ("Terms") govern your access to and use of the Codesense account portal at
 my.codesense.dev, including the checkout it opens to take payment, and the purchases you make through
@@ -21,7 +21,7 @@ software is governed by each product's own license — see Section 3.
 The portal is where you obtain and manage licenses for Codesense products. Through it you can:
 
 - Create an account and sign in
-- Obtain licenses, free and paid, and issue license keys under them
+- Obtain licenses, free and paid, and the license keys the portal issues under them
 - Share licenses and delegate access to other people
 - Buy, renew and cancel paid licenses, and manage billing
 - Reach support
@@ -100,7 +100,7 @@ described in Section 12; a change never affects a term already paid for.
 
 Subscriptions renew automatically at the end of each annual period unless cancelled. You may cancel
 renewal at any time in the portal. **Cancellation takes effect at the end of the period you have
-already paid for** — you keep the license, and the ability to issue keys, for every day of that term.
+already paid for** — you keep the license, and its key, for every day of that term.
 
 ### Refunds
 

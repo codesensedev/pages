@@ -2,7 +2,7 @@
 
 Copyright © 2026 Codesense LLC
 
-Effective date: September 12, 2026
+Effective date: December 25, 2026
 
 This policy applies to payments for licenses made through the Codesense portal, for any Codesense
 product. It forms part of the [Terms of Service](/terms/).
@@ -11,24 +11,24 @@ product. It forms part of the [Terms of Service](/terms/).
 
 ## Refunds within 14 days
 
-**If no license key has been issued under a license since your most recent payment for it, you can
-have that payment refunded in full within 14 days of the payment.** This applies to a first purchase
-and to a renewal alike.
+**If the license key issued for your most recent payment for a license has not been revealed or
+copied in the portal, you can have that payment refunded in full within 14 days of the payment.**
+This applies to a first purchase and to a renewal alike.
 
 Email [billing@codesense.dev](mailto:billing@codesense.dev). Once the refund is made, the license is
 treated as though that payment had never been made: a refunded purchase ends the license, and a
 refunded renewal leaves it as though you had cancelled before the renewal.
 
-- **A key that was issued and then archived still counts as issued.** Archiving removes a key from
-  your list; it does not withdraw it.
-- **Keys issued by people you shared the license with, or delegated access to, count too.**
+- **A key revealed or copied by someone you shared the license with, or delegated access to, counts
+  too.**
 - **Each license is judged on its own**, not your account as a whole.
 
-The condition exists because a license key, once issued, cannot be withdrawn. Until one has been,
-nothing has left our hands, and a refund puts both sides back where they started.
+The condition exists because a license key cannot be withdrawn once it has left the portal. The
+portal issues the key when the payment is made, but until someone reveals or copies it, nothing has
+left our hands, and a refund puts both sides back where they started.
 
-If you are not sure whether a key has been issued, ask — the portal records every one, and we will
-tell you either way.
+If you are not sure whether a key has been revealed or copied, ask — the portal records when each
+one first was, and we will tell you either way.
 
 ---
 
@@ -48,8 +48,8 @@ software.** What that means for a particular product is set out in its license.
 ## Cancelling a subscription
 
 You can cancel renewal at any time from the portal. Cancellation takes effect **at the end of the
-period you have already paid for** — you keep the license, and the ability to issue keys, for every
-day of that term, and no further charge is made.
+period you have already paid for** — you keep the license, and its key, for every day of that
+term, and no further charge is made.
 
 ---
 
