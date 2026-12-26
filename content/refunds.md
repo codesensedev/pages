@@ -40,8 +40,9 @@ Consumers in some countries also have cancellation rights that no policy can rem
 apply, they apply.
 
 **Where a payment is refunded for any reason, the license is treated as though that payment had
-never been made, and the key issued for that payment no longer carries any right to use the
-software.** What that means for a particular product is set out in its license.
+never been made: the term it paid for gives no license to the versions released during it.** What
+that means for a particular product, and for the key issued for that payment, is set out in its
+license.
 
 ---
 
