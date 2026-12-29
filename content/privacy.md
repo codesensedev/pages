@@ -2,22 +2,25 @@
 
 Copyright © 2026 Codesense LLC
 
-Effective date: December 25, 2026
+Effective date: December 29, 2026
 
-This policy describes how Codesense LLC ("we", "us", or "our") collects, uses and protects personal
-information when you use the Codesense account portal at my.codesense.dev, including the checkout it
-opens to take payment (the "Service"), and when you visit codesense.dev, the site that publishes this
-policy and our other terms.
+This policy describes how Codesense LLC ("we", "us", or "our") collects,
+uses and protects personal information when you use the Codesense account
+portal at my.codesense.dev, including the checkout it opens to take payment
+(the "Service"), when you visit codesense.dev, the site that publishes this
+policy and our other terms, and when you visit a website we run for one of
+our products that links to this policy.
 
-**This policy covers the portal and codesense.dev only.** It does not cover the software whose
-licenses you manage here — each product's license states how that software handles data — and it
-does not cover our product websites.
+**This policy covers the portal, codesense.dev and the product websites that
+link to it.** It does not cover the software whose licenses you manage here
+— each product's license states how that software handles data.
 
 ---
 
 ## 1. Who we are
 
-Codesense LLC is the data controller for personal information collected through the Service.
+Codesense LLC is the data controller for personal information collected
+through the Service and the websites this policy covers.
 
 **Codesense LLC**
 Plano, Texas, United States
@@ -65,13 +68,23 @@ needed to resolve the matter, and for 12 months afterwards.
 Our hosting infrastructure logs IP address, browser type, pages requested and timestamps for security
 monitoring, retained for a maximum of 90 days.
 
-We count visits to the pages of codesense.dev, and to the portal's pages you can see before you sign in
-and its pages that start a purchase: its home page, sign-in, registration, and the buy, get, renew and
-activate pages. We use a hosted web-analytics service for this. For each counted visit the service
-receives the address of the page without any query or fragment, the page's title, the site you came
-from, and the browser, operating system and country it works out from your request. We do not tell it
-who you are, and pages that show your account, your licenses, a shared license or a sign-in link are
-not counted.
+We count visits to the pages of codesense.dev, to the portal's pages you can
+see before you sign in and its pages that start a purchase (its home page,
+sign-in, registration, and the buy, get, renew and activate pages), and to
+the pages of our product websites. We use a hosted web-analytics service for
+this. For each counted visit the service receives the address of the page,
+the page's title and the page or site you came from, and it works out your
+browser, operating system and device, and your city, region and country,
+from your request. From codesense.dev and the portal the address is sent
+without any query or fragment. On a product website, when you click a link
+that leaves the site, the service also receives that link's address and
+text.
+
+The service uses your IP address only when a visit arrives, to work out the
+location and to tell one visitor from another on the same day, and does not
+store it. It sets no cookie and stores nothing on your device (section 8).
+We do not tell it who you are, and pages that show your account, your
+licenses, a shared license or a sign-in link are not counted.
 
 We use no advertising cookies, no advertising networks, and no cross-site tracking of any kind.
 
@@ -116,7 +129,7 @@ You may object to processing based on legitimate interests by contacting privacy
 | **Google, GitHub, Microsoft** | Nothing from us — they supply your identity to us when you choose to sign in with them | Independent controllers of your account with them |
 | **Amazon Web Services** | Hosting for the portal, its database and its logs (US region) | Processor |
 | **Email delivery provider** | Your email address, for transactional messages | Processor |
-| **Web-analytics provider** | The page address, page title, referring site, and browser, operating system and country of a visit to a counted page (section 2) | Processor |
+| **Web-analytics provider** | The page address, page title, the page or site you came from, and the browser, operating system, device and location of a visit to a counted page, and the address and text of a link you click that leaves a product website (section 2) | Processor |
 
 Where you share a license or delegate access, the person you name will see your account name and the
 licenses you shared with them. That is a disclosure you initiate, and you can revoke it in the
@@ -168,12 +181,14 @@ If you are in the EEA or UK you may also lodge a complaint with your local data 
 The portal sets a **session cookie** to keep you signed in. It is essential to the Service and cannot
 be turned off without signing out.
 
-We also store a **theme preference** (light or dark) as a cookie scoped to codesense.dev and in your
-browser's local storage, so the interface does not flash the wrong theme on load. It contains no
-identifier and is readable only by us.
+We also store a **theme preference** (light or dark) as a cookie scoped to
+codesense.dev, or to the product website you are on, and in your browser's
+local storage, so the interface does not flash the wrong theme on load. It
+contains no identifier and is readable only by us.
 
-That is all. The visit counting described in section 2 sets no cookie and writes nothing to your browser's
-local storage. The portal runs no advertising or cross-site tracking scripts.
+That is all. The visit counting described in section 2 sets no cookie and
+writes nothing to your browser's local storage. The portal and our websites
+run no advertising or cross-site tracking scripts.
 
 The Paddle checkout sets its own cookies while it is open, under Paddle's privacy policy.
 
