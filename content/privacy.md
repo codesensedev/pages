@@ -65,8 +65,11 @@ needed to resolve the matter, and for 12 months afterwards.
 
 ### Technical data
 
-Our hosting infrastructure logs IP address, browser type, pages requested and timestamps for security
-monitoring, retained for a maximum of 90 days.
+The portal's hosting infrastructure logs IP address, browser type, pages
+requested and timestamps for security monitoring, retained for a maximum of
+90 days. codesense.dev and our product websites are served by GitHub Pages,
+which logs the IP address of each visit for security purposes and keeps it
+under GitHub's own privacy statement (section 5).
 
 We count visits to the pages of codesense.dev, to the portal's pages you can
 see before you sign in and its pages that start a purchase (its home page,
@@ -128,6 +131,7 @@ You may object to processing based on legitimate interests by contacting privacy
 | **Paddle.com Market Ltd** | Your billing details, entered directly into their checkout | **Merchant of Record and independent controller.** Paddle is the seller of record for our sales and applies its own [privacy policy](https://www.paddle.com/legal/privacy) |
 | **Google, GitHub, Microsoft** | Nothing from us — they supply your identity to us when you choose to sign in with them | Independent controllers of your account with them |
 | **Amazon Web Services** | Hosting for the portal, its database and its logs (US region) | Processor |
+| **GitHub** | The IP address of each visit to codesense.dev and our product websites, which it serves through GitHub Pages and logs for security | Keeps those logs under its own [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) |
 | **Email delivery provider** | Your email address, for transactional messages | Processor |
 | **Web-analytics provider** | The page address, page title, the page or site you came from, and the browser, operating system, device and location of a visit to a counted page, and the address and text of a link you click that leaves a product website (section 2) | Processor |
 
@@ -146,7 +150,7 @@ legally permitted to.
 |---|---|
 | Account data | Until you close your account, plus 90 days |
 | License and license key records | The life of the account, then as required for tax and accounting — up to 7 years |
-| Infrastructure logs | 90 days |
+| The portal's infrastructure logs | 90 days |
 | Support correspondence | 12 months after resolution |
 
 License key records are kept for the life of the account rather than deleted on expiry: a key that
@@ -185,6 +189,12 @@ We also store a **theme preference** (light or dark) as a cookie scoped to
 codesense.dev, or to the product website you are on, and in your browser's
 local storage, so the interface does not flash the wrong theme on load. It
 contains no identifier and is readable only by us.
+
+Our product websites also keep choices you make on them in your browser's
+local or session storage, such as the open sections of a documentation
+sidebar, the programming language shown in code examples, and the example
+and viewer settings of a live demo. They hold no identifier and are not sent
+anywhere.
 
 That is all. The visit counting described in section 2 sets no cookie and
 writes nothing to your browser's local storage. The portal and our websites
