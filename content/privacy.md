@@ -129,7 +129,7 @@ You may object to processing based on legitimate interests by contacting privacy
 | Recipient | What they receive | Their role |
 |---|---|---|
 | **Paddle.com Market Ltd** | Your billing details, entered directly into their checkout | **Merchant of Record and independent controller.** Paddle is the seller of record for our sales and applies its own [privacy policy](https://www.paddle.com/legal/privacy) |
-| **Google, GitHub, Microsoft** | Nothing from us — they supply your identity to us when you choose to sign in with them | Independent controllers of your account with them |
+| **Google, GitHub, Microsoft**, for sign-in | Nothing from us — they supply your identity to us when you choose to sign in with them | Independent controllers of your account with them |
 | **Amazon Web Services** | Hosting for the portal, its database and its logs (US region) | Processor |
 | **GitHub** | The IP address of each visit to codesense.dev and our product websites, which it serves through GitHub Pages and logs for security | Keeps those logs under its own [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) |
 | **Email delivery provider** | Your email address, for transactional messages | Processor |
