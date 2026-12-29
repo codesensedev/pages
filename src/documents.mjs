@@ -35,7 +35,7 @@ export const DOCUMENTS = [
         file: 'privacy.md',
         label: 'Privacy Policy',
         title: 'Privacy Policy — Codesense',
-        description: 'How Codesense LLC collects, uses and protects personal information when you use the Codesense account portal and the checkout it opens.',
+        description: 'How Codesense LLC collects, uses and protects personal information in its account portal and checkout, on codesense.dev and on its product websites.',
     },
     {
         slug: 'refunds',
