@@ -60,7 +60,7 @@ export const PRODUCTS = ALL_PRODUCTS.filter((product) => product.live);
 /**
  * The host of a product's site, which follows the stage as the portal's address does (`PORTAL_URL` in site.mjs), so
  * a visitor on pre stays on pre (user, 2026-12-04). A build on CI writes a placeholder named for the product,
- * `__LPDF_HOST__` and so on, which the deploy fills with the stage's host: `pre.lpdf.io` from pre, `lpdf.io` from prod
+ * `__LPDF_HOST__` and so on, which the deploy fills with the stage's host: `pre.lpdf.dev` from pre, `lpdf.dev` from prod
  * (`.github/set-stage.sh`, which holds every stage's hosts). A local build links the local site, `lpdf.local`, as
  * `codesense.local` serves `_site/` as it is built.
  *
