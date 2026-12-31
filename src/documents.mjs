@@ -7,7 +7,7 @@
 /** The home page's. */
 export const HOME = {
     title: 'Codesense — Developer tools',
-    description: 'Codesense makes Lpdf, Conseal and Relayout: developer tools for PDF rendering, zero-knowledge sync and CSS layout, built for web apps.',
+    description: 'Codesense makes Lpdf, AuthStack, PaySignal, Conseal and Relayout: developer tools for PDFs, sign-in, payments, zero-knowledge sync and CSS layout in web apps.',
 };
 
 /**

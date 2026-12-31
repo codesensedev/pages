@@ -8,13 +8,14 @@
 # (productHost in src/products.mjs). This fills them with the stage's portal and sites, so a visitor on pre stays on
 # pre:
 #
-#   pre    the portal at my-pre.codesense.dev and the sites at pre.lpdf.io, pre.conseal.dev and pre.relayout.net.
-#          Beside the pages, a CNAME of pre.codesense.dev, which GitHub Pages reads from the gh-pages branch of
-#          codesensedev/pages-pre, and a robots.txt that disallows everything, so pre stays out of search results.
-#   prod   the portal at my.codesense.dev and the sites at lpdf.io, conseal.dev and relayout.net. No CNAME: the
-#          custom domain of codesense.dev is set in the Pages settings of codesensedev/pages, which a workflow deploy
-#          reads in place of a file. Its robots.txt (www/robots.txt) allows everything and names the sitemap; a prod
-#          robots.txt that disallows everything fails here.
+#   pre    the portal at my-pre.codesense.dev and the sites at pre.lpdf.io, pre.authstack.id, pre.paysignal.dev,
+#          pre.conseal.dev and pre.relayout.net. Beside the pages, a CNAME of pre.codesense.dev, which GitHub Pages
+#          reads from the gh-pages branch of codesensedev/pages-pre, and a robots.txt that disallows everything, so
+#          pre stays out of search results.
+#   prod   the portal at my.codesense.dev and the sites at lpdf.io, authstack.id, paysignal.dev, conseal.dev and
+#          relayout.net. No CNAME: the custom domain of codesense.dev is set in the Pages settings of
+#          codesensedev/pages, which a workflow deploy reads in place of a file. Its robots.txt (www/robots.txt)
+#          allows everything and names the sitemap; a prod robots.txt that disallows everything fails here.
 #
 # Then it checks what it wrote, so a stage never ships with a placeholder left in, another stage's host or
 # robots.txt.
@@ -30,12 +31,12 @@ if [ ! -f "$site/index.html" ]; then
     exit 1
 fi
 
-# Each product's site on each stage, by the name its placeholder carries. AuthStack and PaySignal have no pre site, so
-# pre links their prod one. A product the pages don't show yet has no placeholder to fill.
+# Each product's site on each stage, by the name its placeholder carries. A product the pages don't show yet has no
+# placeholder to fill.
 pre_hosts=(
     LPDF=pre.lpdf.io
-    AUTHSTACK=authstack.id
-    PAYSIGNAL=paysignal.dev
+    AUTHSTACK=pre.authstack.id
+    PAYSIGNAL=pre.paysignal.dev
     CONSEAL=pre.conseal.dev
     RELAYOUT=pre.relayout.net
 )
