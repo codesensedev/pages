@@ -158,13 +158,13 @@ h1.nav-logo-word {
 }
 
 /* A row's cards stretch to its tallest, but rows don't match each other, so a wrapped row would come out shorter. The
-   minimum height is the tallest card's, 300px at the card's width (Lpdf's, Conseal's and Relayout's are all that tall),
-   18.75rem, so every row has the same height. With AuthStack live it is measured again: its card is 323px.
-   PaySignal's is 277px. */
+   minimum height is the tallest card's, 346.55px at the card's width (AuthStack's, whose text wraps to the most lines;
+   the other four are 300.05px), 21.75rem, so every row has the same height. Measured on 2026-12-30 in light and dark
+   at 375 to 1920px: it is measured again when a card's text changes. */
 .product-card {
     box-sizing: border-box;
     flex: 0 1 var(--card-width);
-    min-height: 18.75rem;
+    min-height: 21.75rem;
 }
 
 .product-card :is(h2, p) {
