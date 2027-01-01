@@ -206,7 +206,7 @@ export function renderPage({ title, description, path, bodyClass, main })
 /**
  * One product's card on the home page: its mark and name in one row, its hero's title, the hero's lines as one
  * paragraph, and a link to its site, a pill with the open-in-new icon as the header's link to the portal. The link
- * goes to the site on the page's stage and shows its host, so on pre it reads `pre.lpdf.io` (`productHost` in
+ * goes to the site on the page's stage and shows its host, so on pre it reads `pre.lpdf.dev` (`productHost` in
  * products.mjs).
  *
  * @param {import('./products.mjs').Product} product the product.
